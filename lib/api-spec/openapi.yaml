@@ -3,20 +3,33 @@ info:
   # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: Project ECHO API specification
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: auth
+    description: Authentication
+  - name: courses
+    description: Course management
+  - name: missions
+    description: Mission management
+  - name: calls
+    description: Call sessions
+  - name: progress
+    description: User progress
+  - name: leaderboard
+    description: Leaderboard
+  - name: profile
+    description: User profile
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -24,6 +37,324 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /auth/profile:
+    get:
+      operationId: getProfile
+      tags: [auth]
+      summary: Get current user profile
+      responses:
+        "200":
+          description: Profile data
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Profile"
+        "401":
+          description: Unauthorized
+    put:
+      operationId: updateProfile
+      tags: [auth]
+      summary: Update user profile
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateProfileBody"
+      responses:
+        "200":
+          description: Updated profile
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Profile"
+
+  /auth/register:
+    post:
+      operationId: register
+      tags: [auth]
+      summary: Register a new user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RegisterBody"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthResponse"
+        "400":
+          description: Bad request
+
+  /auth/login:
+    post:
+      operationId: login
+      tags: [auth]
+      summary: Login
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LoginBody"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthResponse"
+        "401":
+          description: Unauthorized
+
+  /auth/logout:
+    post:
+      operationId: logout
+      tags: [auth]
+      summary: Logout
+      responses:
+        "200":
+          description: Logged out
+
+  /courses:
+    get:
+      operationId: getCourses
+      tags: [courses]
+      summary: Get all available courses
+      responses:
+        "200":
+          description: List of courses
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Course"
+
+  /courses/my:
+    get:
+      operationId: getMyCourses
+      tags: [courses]
+      summary: Get user's enrolled courses
+      responses:
+        "200":
+          description: User courses with progress
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/UserCourse"
+
+  /courses/{courseId}/enroll:
+    post:
+      operationId: enrollCourse
+      tags: [courses]
+      summary: Enroll in a course
+      parameters:
+        - name: courseId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "201":
+          description: Enrolled
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserCourse"
+
+  /courses/{courseId}/roadmap:
+    get:
+      operationId: getCourseRoadmap
+      tags: [missions]
+      summary: Get course roadmap with missions
+      parameters:
+        - name: courseId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Roadmap missions
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Mission"
+
+  /missions/{missionId}:
+    get:
+      operationId: getMission
+      tags: [missions]
+      summary: Get mission details
+      parameters:
+        - name: missionId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Mission details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MissionDetail"
+
+  /calls/start:
+    post:
+      operationId: startCall
+      tags: [calls]
+      summary: Start a voice call for a mission
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/StartCallBody"
+      responses:
+        "200":
+          description: Call started
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CallSession"
+        "400":
+          description: Bad request
+
+  /calls/{callId}:
+    get:
+      operationId: getCallSession
+      tags: [calls]
+      summary: Get call session status
+      parameters:
+        - name: callId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Call session
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CallSession"
+
+  /calls/{callId}/review:
+    get:
+      operationId: getCallReview
+      tags: [calls]
+      summary: Get post-call review with transcript and feedback
+      parameters:
+        - name: callId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Call review
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CallReview"
+
+  /calls/history:
+    get:
+      operationId: getCallHistory
+      tags: [calls]
+      summary: Get user's call history
+      responses:
+        "200":
+          description: Call history
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/CallSession"
+
+  /progress/dashboard:
+    get:
+      operationId: getDashboardStats
+      tags: [progress]
+      summary: Get dashboard summary stats (XP, streak, completed missions, etc.)
+      responses:
+        "200":
+          description: Dashboard stats
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardStats"
+
+  /progress/streak:
+    get:
+      operationId: getStreak
+      tags: [progress]
+      summary: Get user streak data
+      responses:
+        "200":
+          description: Streak info
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StreakInfo"
+
+  /progress/achievements:
+    get:
+      operationId: getAchievements
+      tags: [progress]
+      summary: Get user achievements
+      responses:
+        "200":
+          description: Achievements
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Achievement"
+
+  /leaderboard:
+    get:
+      operationId: getLeaderboard
+      tags: [leaderboard]
+      summary: Get global XP leaderboard
+      responses:
+        "200":
+          description: Leaderboard
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/LeaderboardEntry"
+
+  /vapi/webhook:
+    post:
+      operationId: vapiWebhook
+      tags: [calls]
+      summary: Vapi webhook handler
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "200":
+          description: OK
+
 components:
   schemas:
     HealthStatus:
@@ -31,6 +362,377 @@ components:
       properties:
         status:
           type: string
-      required:
-        - status
+      required: [status]
 
+    Profile:
+      type: object
+      properties:
+        id:
+          type: string
+        email:
+          type: string
+        displayName:
+          type: string
+        phoneNumber:
+          type: string
+        avatarUrl:
+          type: string
+          nullable: true
+        totalXp:
+          type: integer
+        currentStreak:
+          type: integer
+        knownLanguage:
+          type: string
+        targetLanguage:
+          type: string
+        vapiAssistantId:
+          type: string
+          nullable: true
+        createdAt:
+          type: string
+      required: [id, email, displayName, totalXp, currentStreak, knownLanguage, targetLanguage, createdAt]
+
+    UpdateProfileBody:
+      type: object
+      properties:
+        displayName:
+          type: string
+        phoneNumber:
+          type: string
+        avatarUrl:
+          type: string
+        knownLanguage:
+          type: string
+        targetLanguage:
+          type: string
+        vapiAssistantId:
+          type: string
+
+    RegisterBody:
+      type: object
+      properties:
+        email:
+          type: string
+        password:
+          type: string
+        displayName:
+          type: string
+        phoneNumber:
+          type: string
+        knownLanguage:
+          type: string
+        targetLanguage:
+          type: string
+      required: [email, password, displayName, knownLanguage, targetLanguage]
+
+    LoginBody:
+      type: object
+      properties:
+        email:
+          type: string
+        password:
+          type: string
+      required: [email, password]
+
+    AuthResponse:
+      type: object
+      properties:
+        token:
+          type: string
+        profile:
+          $ref: "#/components/schemas/Profile"
+      required: [token, profile]
+
+    Course:
+      type: object
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        description:
+          type: string
+        fromLanguage:
+          type: string
+        toLanguage:
+          type: string
+        totalMissions:
+          type: integer
+        estimatedHours:
+          type: integer
+        difficulty:
+          type: string
+        coverEmoji:
+          type: string
+      required: [id, title, description, fromLanguage, toLanguage, totalMissions, estimatedHours, difficulty, coverEmoji]
+
+    UserCourse:
+      type: object
+      properties:
+        id:
+          type: string
+        courseId:
+          type: string
+        course:
+          $ref: "#/components/schemas/Course"
+        completedMissions:
+          type: integer
+        totalMissions:
+          type: integer
+        xpEarned:
+          type: integer
+        lastActivityAt:
+          type: string
+          nullable: true
+        enrolledAt:
+          type: string
+      required: [id, courseId, course, completedMissions, totalMissions, xpEarned, enrolledAt]
+
+    Mission:
+      type: object
+      properties:
+        id:
+          type: string
+        courseId:
+          type: string
+        title:
+          type: string
+        description:
+          type: string
+        scenario:
+          type: string
+        orderIndex:
+          type: integer
+        xpReward:
+          type: integer
+        durationMinutes:
+          type: integer
+        status:
+          type: string
+          enum: [locked, available, completed]
+        completedAt:
+          type: string
+          nullable: true
+      required: [id, courseId, title, description, scenario, orderIndex, xpReward, durationMinutes, status]
+
+    MissionDetail:
+      type: object
+      properties:
+        id:
+          type: string
+        courseId:
+          type: string
+        title:
+          type: string
+        description:
+          type: string
+        scenario:
+          type: string
+        orderIndex:
+          type: integer
+        xpReward:
+          type: integer
+        durationMinutes:
+          type: integer
+        status:
+          type: string
+          enum: [locked, available, completed]
+        vocabulary:
+          type: array
+          items:
+            $ref: "#/components/schemas/VocabItem"
+        behavioralContext:
+          type: string
+        knowledgeContext:
+          type: string
+      required: [id, courseId, title, description, scenario, orderIndex, xpReward, durationMinutes, status, vocabulary, behavioralContext, knowledgeContext]
+
+    VocabItem:
+      type: object
+      properties:
+        word:
+          type: string
+        translation:
+          type: string
+        pronunciation:
+          type: string
+        example:
+          type: string
+      required: [word, translation, pronunciation, example]
+
+    StartCallBody:
+      type: object
+      properties:
+        missionId:
+          type: string
+        phoneNumber:
+          type: string
+        vapiAssistantId:
+          type: string
+      required: [missionId, phoneNumber, vapiAssistantId]
+
+    CallSession:
+      type: object
+      properties:
+        id:
+          type: string
+        missionId:
+          type: string
+        missionTitle:
+          type: string
+        status:
+          type: string
+          enum: [initiating, ringing, active, completed, failed]
+        startedAt:
+          type: string
+          nullable: true
+        endedAt:
+          type: string
+          nullable: true
+        durationSeconds:
+          type: integer
+          nullable: true
+        xpEarned:
+          type: integer
+          nullable: true
+        score:
+          type: number
+          nullable: true
+        vapiCallId:
+          type: string
+          nullable: true
+      required: [id, missionId, missionTitle, status]
+
+    CallReview:
+      type: object
+      properties:
+        callId:
+          type: string
+        missionTitle:
+          type: string
+        score:
+          type: number
+        xpEarned:
+          type: integer
+        durationSeconds:
+          type: integer
+        transcript:
+          type: array
+          items:
+            $ref: "#/components/schemas/TranscriptLine"
+        feedback:
+          type: string
+        vocabularyUsed:
+          type: array
+          items:
+            type: string
+        completedAt:
+          type: string
+      required: [callId, missionTitle, score, xpEarned, durationSeconds, transcript, feedback, vocabularyUsed, completedAt]
+
+    TranscriptLine:
+      type: object
+      properties:
+        role:
+          type: string
+          enum: [ai, user]
+        content:
+          type: string
+        timestamp:
+          type: number
+      required: [role, content, timestamp]
+
+    DashboardStats:
+      type: object
+      properties:
+        totalXp:
+          type: integer
+        currentStreak:
+          type: integer
+        totalCalls:
+          type: integer
+        completedMissions:
+          type: integer
+        activeCourses:
+          type: integer
+        weeklyXp:
+          type: integer
+        level:
+          type: integer
+        nextLevelXp:
+          type: integer
+        recentActivity:
+          type: array
+          items:
+            $ref: "#/components/schemas/ActivityItem"
+      required: [totalXp, currentStreak, totalCalls, completedMissions, activeCourses, weeklyXp, level, nextLevelXp, recentActivity]
+
+    ActivityItem:
+      type: object
+      properties:
+        type:
+          type: string
+        description:
+          type: string
+        xp:
+          type: integer
+        timestamp:
+          type: string
+      required: [type, description, xp, timestamp]
+
+    StreakInfo:
+      type: object
+      properties:
+        currentStreak:
+          type: integer
+        longestStreak:
+          type: integer
+        lastActivityDate:
+          type: string
+          nullable: true
+        streakDays:
+          type: array
+          items:
+            type: string
+      required: [currentStreak, longestStreak, streakDays]
+
+    Achievement:
+      type: object
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        description:
+          type: string
+        icon:
+          type: string
+        unlockedAt:
+          type: string
+          nullable: true
+        isUnlocked:
+          type: boolean
+      required: [id, title, description, icon, isUnlocked]
+
+    LeaderboardEntry:
+      type: object
+      properties:
+        rank:
+          type: integer
+        userId:
+          type: string
+        displayName:
+          type: string
+        avatarUrl:
+          type: string
+          nullable: true
+        totalXp:
+          type: integer
+        currentStreak:
+          type: integer
+        completedMissions:
+          type: integer
+        isCurrentUser:
+          type: boolean
+      required: [rank, userId, displayName, totalXp, currentStreak, completedMissions, isCurrentUser]
