@@ -9,8 +9,7 @@ import { Phone, Clock, Trophy, BookA, Sparkles, AlertCircle } from "lucide-react
 import { Skeleton } from "@/components/ui/skeleton";
 import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { useGetProfile } from "@workspace/api-client-react";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 
 export default function MissionDetail() {
   const { missionId } = useParams();
@@ -18,10 +17,9 @@ export default function MissionDetail() {
   const { toast } = useToast();
   
   const { data: mission, isLoading } = useGetMission(missionId || "");
-  const { data: profile } = useGetProfile();
   const startCallMutation = useStartCall();
 
-  const [phoneNumber, setPhoneNumber] = useState(profile?.phoneNumber || "");
+  const [phoneNumber, setPhoneNumber] = useState("");
   const [isDialogOpen, setIsDialogOpen] = useState(false);
 
   const handleStartCall = () => {
@@ -34,7 +32,6 @@ export default function MissionDetail() {
       data: {
         missionId: missionId!,
         phoneNumber: phoneNumber,
-        vapiAssistantId: profile?.vapiAssistantId || "default" // backend uses default if empty
       }
     }, {
       onSuccess: (data) => {

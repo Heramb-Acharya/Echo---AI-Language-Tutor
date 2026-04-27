@@ -9,5 +9,5 @@
 export interface StartCallBody {
   missionId: string;
   phoneNumber: string;
-  vapiAssistantId: string;
+  vapiAssistantId?: string;
 }

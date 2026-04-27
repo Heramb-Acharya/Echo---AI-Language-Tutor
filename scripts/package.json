@@ -4,11 +4,20 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "seed": "tsx ./src/seed.ts",
+    "generate-finetune": "tsx ./src/generate-finetune-data.ts",
     "hello": "tsx ./src/hello.ts",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
+  "dependencies": {
+    "@workspace/db": "workspace:*",
+    "dotenv": "^17.4.2",
+    "drizzle-orm": "catalog:",
+    "pg": "^8.20.0"
+  },
   "devDependencies": {
     "@types/node": "catalog:",
+    "@types/pg": "^8.18.0",
     "tsx": "catalog:"
   }
 }

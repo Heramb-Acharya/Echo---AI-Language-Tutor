@@ -1,0 +1,89 @@
+[
+  {
+    "session_id": "HIN_BAZAR_001",
+    "config": {
+      "language": "Hindi",
+      "persona": "Sabzi Wala",
+      "difficulty": "Beginner"
+    },
+    "injection_context": {
+      "scenario": "User at Delhi Azadpur Sabzi Mandi buying 1kg Pyaz.",
+      "vocabulary_to_enforce": ["Kitna rupaya?", "Pyaz", "Ek kilo", "Thoda sasta"],
+      "mission_goal": "Negotiate pyaz from ₹70 to ₹55."
+    },
+    "guardrails": {
+      "max_english_words": 3,
+      "must_correct_grammar": true,
+      "patience_level": "Medium"
+    },
+    "roadmap_id": "HIN_BAZAR_01",
+    "title": "Pyaz Negotiation (Beginner)",
+    "context": "Busy morning market rush.",
+    "learning_goals": ["Basic prices", "Simple haggle"],
+    "milestones": [
+      {"id": 1, "task": "Ask pyaz price"},
+      {"id": 2, "task": "Say mahanga hai"},
+      {"id": 3, "task": "Pay ₹55"}
+    ],
+    "vocabulary_to_enforce": ["Kitna?", "Mahanga", "Sasta", "Kilo"],
+    "success_condition": "Pay ≤ ₹55."
+  },
+  {
+    "session_id": "HIN_BAZAR_002",
+    "config": {
+      "language": "Hindi",
+      "persona": "Fruits Wala",
+      "difficulty": "Beginner"
+    },
+    "injection_context": {
+      "scenario": "Mumbai Crawford Market, buying 1kg Kela.",
+      "vocabulary_to_enforce": ["Bhav kya hai?", "Kela", "Do kilo", "Kam karo"],
+      "mission_goal": "Kela from ₹45 to ₹35."
+    },
+    "guardrails": {
+      "max_english_words": 2,
+      "must_correct_grammar": true,
+      "patience_level": "High"
+    },
+    "roadmap_id": "HIN_BAZAR_02",
+    "title": "Kela Bargain (Beginner)",
+    "context": "Street fruit vendor.",
+    "learning_goals": ["Fruits vocab", "Numbers"],
+    "milestones": [
+      {"id": 1, "task": "Ask kela price"},
+      {"id": 2, "task": "Say mehenga hai"},
+      {"id": 3, "task": "Pay ₹35"}
+    ],
+    "vocabulary_to_enforce": ["Bhav", "Mehenga", "Sasta", "Kilo"],
+    "success_condition": "Pay ≤ ₹35."
+  },
+  {
+    "session_id": "HIN_BAZAR_003",
+    "config": {
+      "language": "Hindi",
+      "persona": "Chai Wala",
+      "difficulty": "Intermediate"
+    },
+    "injection_context": {
+      "scenario": "Street corner chai stall in Delhi.",
+      "vocabulary_to_enforce": ["Kitne ka?", "Chai", "Adha cup", "Discount do"],
+      "mission_goal": "Two chai from ₹20 to ₹15 total."
+    },
+    "guardrails": {
+      "max_english_words": 5,
+      "must_correct_grammar": true,
+      "patience_level": "Low"
+    },
+    "roadmap_id": "HIN_BAZAR_03",
+    "title": "Chai Negotiation",
+    "context": "Impatient chaiwala during rush hour.",
+    "learning_goals": ["Drinks vocab", "Quantity words"],
+    "milestones": [
+      {"id": 1, "task": "Order two chai"},
+      {"id": 2, "task": "Complain price"},
+      {"id": 3, "task": "Pay ₹15"}
+    ],
+    "vocabulary_to_enforce": ["Do", "Cup", "Kam", "Final"],
+    "success_condition": "Pay ≤ ₹15 for two."
+  }
+]

@@ -12,7 +12,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { useToast } from "@/hooks/use-toast";
-import { User, Trophy, Flame, Phone, Key, Languages, Award } from "lucide-react";
+import { User, Trophy, Flame, Phone, Languages, Award } from "lucide-react";
 import { useEffect } from "react";
 import { useAuth } from "@/lib/auth.tsx";
 
@@ -23,7 +23,6 @@ const profileSchema = z.object({
   phoneNumber: z.string().optional(),
   knownLanguage: z.string().min(1),
   targetLanguage: z.string().min(1),
-  vapiAssistantId: z.string().optional(),
 });
 
 type ProfileForm = z.infer<typeof profileSchema>;
@@ -43,7 +42,6 @@ export default function Profile() {
       phoneNumber: "",
       knownLanguage: "English",
       targetLanguage: "Hindi",
-      vapiAssistantId: "",
     }
   });
 
@@ -54,7 +52,6 @@ export default function Profile() {
         phoneNumber: profile.phoneNumber || "",
         knownLanguage: profile.knownLanguage || "English",
         targetLanguage: profile.targetLanguage || "Hindi",
-        vapiAssistantId: profile.vapiAssistantId || "",
       });
     }
   }, [profile]);
@@ -199,23 +196,6 @@ export default function Profile() {
                       )}
                     />
                   </div>
-
-                  <FormField
-                    control={form.control}
-                    name="vapiAssistantId"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel className="flex items-center gap-1.5">
-                          <Key className="w-3.5 h-3.5" /> Vapi Assistant ID
-                        </FormLabel>
-                        <FormControl>
-                          <Input {...field} placeholder="Enter your Vapi assistant ID" className="bg-white/5 border-white/10 font-mono text-sm" data-testid="input-vapi-id" />
-                        </FormControl>
-                        <p className="text-xs text-muted-foreground mt-1">Find this in your Vapi dashboard under Assistants</p>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
 
                   <Button
                     type="submit"

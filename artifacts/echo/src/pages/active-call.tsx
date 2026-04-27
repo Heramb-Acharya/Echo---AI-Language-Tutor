@@ -31,6 +31,7 @@ export default function ActiveCall() {
 
   const { data: session } = useGetCallSession(callId || "", {
     query: {
+      queryKey: [`/api/calls/${callId}`],
       enabled: !!callId && shouldPoll,
       refetchInterval: shouldPoll ? 3000 : false,
     }

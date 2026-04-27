@@ -14,7 +14,6 @@ export const profilesTable = pgTable("profiles", {
   longestStreak: integer("longest_streak").notNull().default(0),
   knownLanguage: text("known_language").notNull().default("English"),
   targetLanguage: text("target_language").notNull().default("Hindi"),
-  vapiAssistantId: text("vapi_assistant_id"),
   lastActivityDate: text("last_activity_date"),
   createdAt: timestamp("created_at").notNull().defaultNow(),
   updatedAt: timestamp("updated_at").notNull().defaultNow(),

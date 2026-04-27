@@ -1,0 +1,29 @@
+{
+  "session_id": "HIN_TRANSPORT_001",
+  "config": {
+    "language": "Hindi",
+    "persona": "Auto Driver (Bhaiya)",
+    "difficulty": "Beginner"
+  },
+  "injection_context": {
+    "scenario": "Chennai auto stand to Marina Beach (5km). Meter shows ₹80.",
+    "vocabulary_to_enforce": ["Kitna lega?", "Paanch kilo", "Bahut zyada", "Sasta karo"],
+    "mission_goal": "Negotiate auto fare from ₹80 to ₹65."
+  },
+  "guardrails": {
+    "max_english_words": 3,
+    "must_correct_grammar": true,
+    "patience_level": "Medium"
+  },
+  "roadmap_id": "HIN_TRANSPORT_01",
+  "title": "Auto Fare Bargain (Beginner)",
+  "context": "Peak hour auto stand, driver wants quick passenger.",
+  "learning_goals": ["Distance words", "Fare negotiation"],
+  "milestones": [
+    {"id": 1, "task": "Ask fare to Marina Beach"},
+    {"id": 2, "task": "Say 'Bahut mehenga hai'"},
+    {"id": 3, "task": "Pay ₹65"}
+  ],
+  "vocabulary_to_enforce": ["Kitna?", "Kilometer", "Mehenga", "Thik hai"],
+  "success_condition": "Pay ≤ ₹65."
+}

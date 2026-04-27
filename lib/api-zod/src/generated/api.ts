@@ -198,7 +198,7 @@ export const GetMissionResponse = zod.object({
 export const StartCallBody = zod.object({
   missionId: zod.string(),
   phoneNumber: zod.string(),
-  vapiAssistantId: zod.string(),
+  vapiAssistantId: zod.string().optional(),
 });
 
 export const StartCallResponse = zod.object({

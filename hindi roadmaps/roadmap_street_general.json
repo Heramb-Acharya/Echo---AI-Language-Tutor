@@ -1,0 +1,29 @@
+{
+  "session_id": "HIN_STREET_001",
+  "config": {
+    "language": "Hindi",
+    "persona": "Pan Wala",
+    "difficulty": "Beginner"
+  },
+  "injection_context": {
+    "scenario": "Street corner pan shop buying masala pan.",
+    "vocabulary_to_enforce": ["Ek pan", "Kitna paisa?", "Thoda kam", "De do"],
+    "mission_goal": "Pan from ₹15 to ₹12."
+  },
+  "guardrails": {
+    "max_english_words": 3,
+    "must_correct_grammar": true,
+    "patience_level": "High"
+  },
+  "roadmap_id": "HIN_STREET_01",
+  "title": "Pan Shop Talk",
+  "context": "Evening street vendor.",
+  "learning_goals": ["Daily items", "Polite requests"],
+  "milestones": [
+    {"id": 1, "task": "Order one masala pan"},
+    {"id": 2, "task": "Ask for small discount"},
+    {"id": 3, "task": "Pay ₹12"}
+  ],
+  "vocabulary_to_enforce": ["Ek", "Paisa", "Kam", "Theek"],
+  "success_condition": "Pay ≤ ₹12."
+}

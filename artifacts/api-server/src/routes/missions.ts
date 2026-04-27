@@ -1,23 +1,34 @@
 import { Router } from "express";
 import { eq } from "drizzle-orm";
-import { db, missionsTable, vocabularyTable } from "@workspace/db";
 import { requireAuth } from "../lib/auth.js";
-import type { Request } from "express";
+import { db, missionsTable, vocabularyTable } from "@workspace/db";
 
 const router = Router();
-type AuthReq = Request & { userId: string };
 
+// ─────────────────────────────────────────────────────────────────
+// GET /missions/:missionId
+// Full mission detail including vocabulary.
+// Works for ALL language courses (Hindi, Tamil, Marathi, etc.)
+// ─────────────────────────────────────────────────────────────────
 router.get("/:missionId", requireAuth, async (req, res) => {
-  const { missionId } = req.params;
+  const missionId = String(req.params.missionId);
 
-  const missions = await db.select().from(missionsTable).where(eq(missionsTable.id, missionId)).limit(1);
+  const missions = await db
+    .select()
+    .from(missionsTable)
+    .where(eq(missionsTable.id, String(missionId)))
+    .limit(1);
+
   if (missions.length === 0) {
     res.status(404).json({ error: "Mission not found" });
     return;
   }
-
   const m = missions[0]!;
-  const vocab = await db.select().from(vocabularyTable).where(eq(vocabularyTable.missionId, missionId));
+
+  const vocab = await db
+    .select()
+    .from(vocabularyTable)
+    .where(eq(vocabularyTable.missionId, String(missionId)));
 
   res.json({
     id: m.id,
@@ -28,15 +39,14 @@ router.get("/:missionId", requireAuth, async (req, res) => {
     orderIndex: m.orderIndex,
     xpReward: m.xpReward,
     durationMinutes: m.durationMinutes,
-    status: "available",
-    vocabulary: vocab.map(v => ({
+    behavioralContext: m.behavioralContext,
+    knowledgeContext: m.knowledgeContext,
+    vocabulary: vocab.map((v) => ({
       word: v.word,
       translation: v.translation,
       pronunciation: v.pronunciation,
       example: v.example,
     })),
-    behavioralContext: m.behavioralContext,
-    knowledgeContext: m.knowledgeContext,
   });
 });
 

@@ -1,0 +1,29 @@
+{
+  "session_id": "HIN_SHOPPING_001",
+  "config": {
+    "language": "Hindi",
+    "persona": "Kapda Dukaan Wala",
+    "difficulty": "Intermediate"
+  },
+  "injection_context": {
+    "scenario": "Sarojini Nagar market buying kurta (₹450).",
+    "vocabulary_to_enforce": ["Yeh kitne ka?", "Kurta", "Bahut mehenga", "Thok do"],
+    "mission_goal": "Kurta from ₹450 to ₹350."
+  },
+  "guardrails": {
+    "max_english_words": 2,
+    "must_correct_grammar": true,
+    "patience_level": "Low"
+  },
+  "roadmap_id": "HIN_SHOPPING_01",
+  "title": "Kurta Bargaining (Intermediate)",
+  "context": "Street market, shopkeeper is experienced haggler.",
+  "learning_goals": ["Clothing vocab", "Advanced haggle"],
+  "milestones": [
+    {"id": 1, "task": "Ask kurta price"},
+    {"id": 2, "task": "Counter offer ₹300"},
+    {"id": 3, "task": "Settle at ₹350"}
+  ],
+  "vocabulary_to_enforce": ["Thok", "Quality", "Sasta", "Final"],
+  "success_condition": "Pay ≤ ₹350."
+}

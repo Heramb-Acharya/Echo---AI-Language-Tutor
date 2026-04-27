@@ -1,0 +1,29 @@
+{
+  "session_id": "HIN_RESTAURANT_001",
+  "config": {
+    "language": "Hindi",
+    "persona": "Dhabha Waiter",
+    "difficulty": "Beginner"
+  },
+  "injection_context": {
+    "scenario": "Highway dhaba ordering 2 plates paratha (₹50/plate).",
+    "vocabulary_to_enforce": ["Bill kitna?", "Paratha", "Do plate", "Kammi karo"],
+    "mission_goal": "Paratha from ₹100 to ₹85 total."
+  },
+  "guardrails": {
+    "max_english_words": 4,
+    "must_correct_grammar": true,
+    "patience_level": "High"
+  },
+  "roadmap_id": "HIN_RESTAURANT_01",
+  "title": "Dhaba Bill Negotiation",
+  "context": "Busy lunch rush at Punjabi dhaba.",
+  "learning_goals": ["Food vocab", "Ordering", "Bill dispute"],
+  "milestones": [
+    {"id": 1, "task": "Order 2 paratha"},
+    {"id": 2, "task": "Question high bill"},
+    {"id": 3, "task": "Pay ₹85"}
+  ],
+  "vocabulary_to_enforce": ["Bill", "Plate", "Kam", "Theek"],
+  "success_condition": "Pay ≤ ₹85."
+}
