@@ -85,13 +85,6 @@ lib/db/                 # Drizzle ORM schema + DB client
 
 The learning content lives in `scripts/src/data/`:
 
-| File | Status | Missions |
-|---|---|---|
-| `english-hindi.ts` | ✅ Complete | 10 missions, 60 vocab items |
-| `hindi-english.ts` | ✅ Complete | 10 missions, 60 vocab items |
-| `english-tamil.ts` | 📝 Placeholder | Coming soon |
-| `english-marathi.ts` | 📝 Placeholder | Coming soon |
-
 Each course has 10 situational missions: Greetings → Market → Transport → Food → Directions → Friends → Doctor → Phone → Emergency → Celebration.
 
 Each mission includes:
